@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SAGE — Perpustakaan Pengetahuan Abadi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ============================================================
+   SAGE — DESIGN SYSTEM
+   ============================================================ */
+:root {
+  --cream:       #F5F0E8;
+  --parchment:   #EDE3CC;
+  --warm-white:  #FAF8F4;
+  --navy:        #1A2340;
+  --navy-deep:   #0D1526;
+  --gold:        #C9A84C;
+  --gold-light:  #E8C97A;
+  --gold-pale:   #F0E4BB;
+  --marble:      #E8E0D5;
+  --ink:         #2C2416;
+  --ink-light:   #5C4E38;
+  --sepia-mid:   #8B7355;
+  --font-serif:  'Cormorant Garamond', Georgia, serif;
+  --font-body:   'EB Garamond', Georgia, serif;
+  --font-ui:     'Jost', sans-serif;
+  --ease-silk:   cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-expo:   cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--navy-deep);
+  color: var(--cream);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================ */
+.cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s var(--ease-silk), width 0.3s, height 0.3s, background 0.3s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  position: fixed;
+  width: 40px; height: 40px;
+  border: 1px solid rgba(201,168,76,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s var(--ease-silk), width 0.3s, height 0.3s, border-color 0.3s;
+}
+body:has(a:hover) .cursor { width: 20px; height: 20px; }
+body:has(a:hover) .cursor-ring { width: 60px; height: 60px; border-color: var(--gold); }
+
+/* ============================================================
+   GRAIN OVERLAY
+   ============================================================ */
+.grain {
+  position: fixed;
+  inset: -200%;
+  width: 400%; height: 400%;
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  animation: grain-shift 0.5s steps(2) infinite;
+}
+@keyframes grain-shift {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-1%, -1%); }
+  50%  { transform: translate(1%, 0); }
+  75%  { transform: translate(0, 1%); }
+  100% { transform: translate(-1%, 1%); }
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.5rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  mix-blend-mode: normal;
+}
+nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(13,21,38,0.8), transparent);
+  pointer-events: none;
+}
+.nav-logo {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-decoration: none;
+  position: relative;
+}
+.nav-logo span {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.55rem;
+  font-weight: 300;
+  letter-spacing: 0.5em;
+  color: rgba(245,240,232,0.5);
+  margin-top: 2px;
+}
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  position: relative;
+}
+.nav-links a {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: rgba(245,240,232,0.7);
+  text-decoration: none;
+  transition: color 0.3s;
+  text-transform: uppercase;
+}
+.nav-links a:hover { color: var(--gold); }
+
+/* ============================================================
+   SECTION BASE
+   ============================================================ */
+section {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ============================================================
+   LAYER 1 — HERO: SOCRATES
+   ============================================================ */
+#hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy-deep);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 80% at 60% 50%, rgba(26,35,64,0.3) 0%, transparent 70%),
+    linear-gradient(135deg, #0D1526 0%, #1A2340 50%, #0A0F1E 100%);
+}
+/* Marble texture via CSS */
+.hero-marble {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image:
+    repeating-linear-gradient(
+      25deg,
+      transparent,
+      transparent 60px,
+      rgba(232,224,213,0.3) 60px,
+      rgba(232,224,213,0.3) 61px
+    ),
+    repeating-linear-gradient(
+      -35deg,
+      transparent,
+      transparent 80px,
+      rgba(201,168,76,0.1) 80px,
+      rgba(201,168,76,0.1) 81px
+    );
+}
+.hero-portrait-wrap {
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 60%;
+  perspective: 1200px;
+}
+.hero-portrait {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.08s linear;
+}
+.hero-portrait-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: sepia(60%) contrast(1.15) brightness(0.85) hue-rotate(10deg);
+}
+.hero-portrait-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, var(--navy-deep) 0%, rgba(13,21,38,0.6) 30%, transparent 60%),
+    linear-gradient(to top, var(--navy-deep) 0%, transparent 40%),
+    linear-gradient(to bottom, var(--navy-deep) 0%, transparent 20%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  left: 3rem;
+  max-width: 520px;
+  padding: 0 2rem;
+}
+.hero-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fade-up 1s var(--ease-expo) 0.3s forwards;
+}
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 300;
+  line-height: 0.95;
+  color: var(--cream);
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fade-up 1.2s var(--ease-expo) 0.5s forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+.hero-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(245,240,232,0.75);
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  border-left: 2px solid var(--gold);
+  padding-left: 1.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fade-up 1s var(--ease-expo) 0.8s forwards;
+}
+.hero-attr {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fade-up 1s var(--ease-expo) 1s forwards;
+}
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  opacity: 0;
+  animation: fade-up 1s var(--ease-expo) 1.5s forwards;
+}
+.hero-scroll-hint span {
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  color: rgba(245,240,232,0.4);
+  text-transform: uppercase;
+}
+.scroll-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scroll-pulse 2s ease-in-out infinite;
+}
+@keyframes scroll-pulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+@keyframes fade-up {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   KATANA DIVIDER
+   ============================================================ */
+.katana-section {
+  position: relative;
+  height: 100vh;
+  background: var(--navy-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.katana-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--navy-deep) 0%, #111827 50%, var(--navy-deep) 100%);
+}
+.katana-portrait-wrap {
+  position: absolute;
+  inset: 0;
+  perspective: 1000px;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0s;
+}
+.katana-portrait {
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+}
+.katana-portrait img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: sepia(70%) contrast(1.2) brightness(0.8) hue-rotate(-5deg);
+}
+.katana-portrait-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, transparent 30%, rgba(13,21,38,0.4) 70%, var(--navy-deep) 100%),
+    linear-gradient(to bottom, var(--navy-deep) 0%, transparent 20%, transparent 80%, var(--navy-deep) 100%);
+}
+/* The blade */
+.katana-container {
+  position: relative;
+  z-index: 10;
+  width: 90%;
+  max-width: 1000px;
+}
+.katana-wrapper {
+  position: relative;
+  height: 3px;
+  width: 100%;
+}
+.blade {
+  position: absolute;
+  left: 0; top: 0;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold) 0%, #fff 40%, var(--gold-light) 60%, rgba(201,168,76,0.3) 100%);
+  box-shadow: 0 0 8px rgba(201,168,76,0.6), 0 0 20px rgba(201,168,76,0.2);
+  transition: width 0s;
+}
+.blade-glow {
+  position: absolute;
+  right: 0; top: 50%;
+  transform: translate(50%, -50%);
+  width: 20px; height: 20px;
+  background: radial-gradient(circle, #fff 0%, var(--gold) 40%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0;
+  filter: blur(2px);
+  transition: opacity 0.3s;
+}
+.katana-tsuba {
+  position: absolute;
+  right: 0; top: 50%;
+  transform: translate(100%, -50%);
+  width: 14px; height: 30px;
+  background: linear-gradient(180deg, var(--gold-light), var(--gold), #8B6914);
+  border-radius: 3px;
+  box-shadow: 0 0 10px rgba(201,168,76,0.4);
+}
+.katana-content {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-expo);
+}
+.katana-content.visible { opacity: 1; }
+.katana-label {
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  letter-spacing: 0.5em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.katana-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--cream);
+  line-height: 1.3;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+.katana-attr {
+  margin-top: 1.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  color: rgba(201,168,76,0.8);
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   PHILOSOPHER SECTIONS (shared)
+   ============================================================ */
+.philosopher-section {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  position: relative;
+  overflow: hidden;
+}
+.philosopher-section.reverse { direction: rtl; }
+.philosopher-section.reverse > * { direction: ltr; }
+
+.phil-portrait-col {
+  position: relative;
+  perspective: 1200px;
+  overflow: hidden;
+}
+.phil-portrait-inner {
+  position: absolute;
+  inset: -10%;
+  transform-style: preserve-3d;
+  transition: transform 0.1s linear;
+}
+.phil-portrait-inner img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+}
+.phil-portrait-overlay {
+  position: absolute;
+  inset: 0;
+}
+.phil-content-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 4rem;
+  position: relative;
+  z-index: 2;
+  background: var(--navy-deep);
+  overflow-y: auto;
+}
+
+.phil-section-number {
+  font-family: var(--font-serif);
+  font-size: 8rem;
+  font-weight: 700;
+  color: rgba(201,168,76,0.06);
+  position: absolute;
+  top: 2rem; right: 3rem;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.phil-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  letter-spacing: 0.45em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.phil-name {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+.phil-dates {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: var(--sepia-mid);
+  margin-bottom: 2rem;
+}
+.phil-quote-block {
+  border-left: 1px solid rgba(201,168,76,0.4);
+  padding-left: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+.phil-quote-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(245,240,232,0.8);
+  line-height: 1.75;
+}
+.phil-category-title {
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+
+/* ============================================================
+   RESOURCE CARDS
+   ============================================================ */
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+}
+.resource-card {
+  background: rgba(245,240,232,0.04);
+  border: 1px solid rgba(201,168,76,0.12);
+  border-radius: 4px;
+  padding: 1rem 1.25rem;
+  position: relative;
+  cursor: default;
+  transition: transform 0.3s var(--ease-expo), border-color 0.3s, background 0.3s;
+  opacity: 0;
+  transform: translateY(20px);
+  text-decoration: none;
+  display: block;
+  overflow: hidden;
+}
+.resource-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--gold);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s var(--ease-expo);
+}
+.resource-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(201,168,76,0.3);
+  background: rgba(201,168,76,0.06);
+}
+.resource-card:hover::before { transform: scaleY(1); }
+.resource-card.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+.card-badge {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.5rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 2px;
+  padding: 0.2em 0.6em;
+  margin-bottom: 0.6rem;
+}
+.card-name {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.3rem;
+  line-height: 1.3;
+}
+.card-desc {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 300;
+  color: rgba(245,240,232,0.5);
+  line-height: 1.5;
+}
+.card-gem {
+  position: absolute;
+  top: 0.75rem; right: 0.75rem;
+  font-size: 0.55rem;
+  font-family: var(--font-ui);
+  letter-spacing: 0.1em;
+  color: rgba(201,168,76,0.5);
+}
+
+/* ============================================================
+   SECTION: FULL-WIDTH CATEGORIES
+   ============================================================ */
+#categories {
+  background: var(--cream);
+  padding: 7rem 0;
+  position: relative;
+}
+#categories::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 119px,
+      rgba(44,36,22,0.04) 119px,
+      rgba(44,36,22,0.04) 120px
+    );
+  pointer-events: none;
+}
+.categories-header {
+  text-align: center;
+  margin-bottom: 5rem;
+  padding: 0 2rem;
+}
+.categories-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  letter-spacing: 0.5em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.categories-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.categories-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.category-tab-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  padding: 0 2rem;
+  margin-bottom: 4rem;
+}
+.cat-tab {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.5em 1.2em;
+  border: 1px solid rgba(44,36,22,0.15);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-light);
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.cat-tab:hover, .cat-tab.active {
+  background: var(--ink);
+  color: var(--gold);
+  border-color: var(--ink);
+}
+
+.category-panel {
+  display: none;
+  padding: 0 3rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.category-panel.active { display: block; }
+
+.cat-panel-header {
+  margin-bottom: 2.5rem;
+}
+.cat-panel-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 300;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.cat-panel-desc {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--ink-light);
+}
+.cat-resources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.75rem;
+}
+.cat-card {
+  background: var(--warm-white);
+  border: 1px solid rgba(44,36,22,0.1);
+  border-radius: 4px;
+  padding: 1.25rem 1.5rem;
+  position: relative;
+  text-decoration: none;
+  display: block;
+  transition: transform 0.25s var(--ease-expo), box-shadow 0.25s;
+  overflow: hidden;
+}
+.cat-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--gold);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s var(--ease-expo);
+}
+.cat-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(44,36,22,0.08); }
+.cat-card:hover::before { transform: scaleY(1); }
+.cat-card-badge {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.5rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 0.2em 0.6em;
+  border-radius: 2px;
+  margin-bottom: 0.7rem;
+}
+.cat-card-name {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+.cat-card-desc {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  color: var(--ink-light);
+  line-height: 1.55;
+}
+.cat-card-gem {
+  position: absolute;
+  top: 0.75rem; right: 1rem;
+  font-size: 0.5rem;
+  font-family: var(--font-ui);
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  opacity: 0.7;
+}
+
+/* ============================================================
+   SECTION: DA VINCI / CREATIVE
+   ============================================================ */
+#davinci {
+  background: var(--navy-deep);
+  position: relative;
+}
+.vitruvian-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.04;
+  pointer-events: none;
+}
+.vitruvian-bg svg {
+  width: min(80vw, 80vh);
+  height: min(80vw, 80vh);
+}
+
+/* ============================================================
+   SECTION: EPILOGUE / CTA
+   ============================================================ */
+#epilogue {
+  min-height: 60vh;
+  background: var(--navy-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.epilogue-glow {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.epilogue-rule {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 auto 3rem;
+}
+.epilogue-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  max-width: 700px;
+}
+.epilogue-title em { font-style: italic; color: var(--gold-light); }
+.epilogue-sub {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-style: italic;
+  color: rgba(245,240,232,0.5);
+  max-width: 400px;
+  line-height: 1.8;
+  margin-bottom: 3rem;
+}
+.epilogue-brand {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.6em;
+  color: rgba(201,168,76,0.4);
+  text-transform: uppercase;
+  margin-top: 6rem;
+}
+
+/* ============================================================
+   PARTICLES (gold dust)
+   ============================================================ */
+.particles-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ============================================================
+   GOLD ORNAMENT
+   ============================================================ */
+.ornament {
+  display: block;
+  text-align: center;
+  color: var(--gold);
+  font-size: 1.2rem;
+  letter-spacing: 0.5em;
+  opacity: 0.4;
+  margin: 1rem 0;
+}
+
+/* ============================================================
+   REVEAL ANIMATIONS
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s var(--ease-expo), transform 0.8s var(--ease-expo);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ============================================================
+   GOLD PARTICLES (inline SVG dots)
+   ============================================================ */
+.gold-particle {
+  position: absolute;
+  width: 3px; height: 3px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: particle-float linear infinite;
+}
+@keyframes particle-float {
+  0% { opacity: 0; transform: translateY(0) scale(0); }
+  10% { opacity: 0.8; transform: translateY(-10px) scale(1); }
+  90% { opacity: 0.4; transform: translateY(-80px) scale(0.5); }
+  100% { opacity: 0; transform: translateY(-100px) scale(0); }
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--navy-deep); }
+::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  nav { padding: 1.25rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero-content { left: 0; }
+  .hero-portrait-wrap { width: 100%; opacity: 0.3; }
+  .philosopher-section { grid-template-columns: 1fr; }
+  .philosopher-section.reverse { direction: ltr; }
+  .phil-portrait-col { height: 50vh; }
+  .phil-portrait-inner { position: relative; inset: auto; height: 100%; }
+  .phil-content-col { padding: 3rem 1.5rem; }
+  .category-panel { padding: 0 1.5rem; }
+  .cursor, .cursor-ring { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     AMBIENT ELEMENTS
+     ============================================================ -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="grain"></div>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav>
+  <a class="nav-logo" href="#">
+    SAGE
+    <span>Perpustakaan Pengetahuan Abadi</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#categories">Kategori</a></li>
+    <li><a href="#aristoteles">Filsafat</a></li>
+    <li><a href="#epilogue">Tentang</a></li>
+  </ul>
+</nav>
+
+<!-- ============================================================
+     LAYER 1 — HERO: SOCRATES
+     ============================================================ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-marble"></div>
+
+  <div class="hero-portrait-wrap" id="heroPortraitWrap">
+    <div class="hero-portrait" id="heroPortrait">
+      <img class="hero-portrait-img"
+           src="https://images.unsplash.com/photo-1580130732478-4e339fb33746?w=1400&q=80&fit=crop"
+           alt="Socrates"
+           loading="eager"/>
+      <div class="hero-portrait-vignette"></div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Volume I &ensp;·&ensp; Athena, 470 SM</p>
+    <h1 class="hero-title">
+      Sokrates<br/>
+      <em>berbicara</em>
+    </h1>
+    <blockquote class="hero-quote">
+      "Satu hal yang kutahu adalah bahwa aku tidak tahu apa-apa."
+    </blockquote>
+    <p class="hero-attr">— Socrates &ensp;·&ensp; 470–399 SM</p>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <span>Gulir untuk membuka pengetahuan</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LAYER 2 — KATANA: PLATO REVEAL
+     ============================================================ -->
+<section class="katana-section" id="katanaSection">
+  <div class="katana-bg"></div>
+
+  <!-- Portrait behind the blade -->
+  <div class="katana-portrait-wrap" id="katanaPortraitWrap">
+    <div class="katana-portrait" id="katanaPortrait">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1400&q=80&fit=crop"
+           alt="Plato"/>
+      <div class="katana-portrait-vignette"></div>
+    </div>
+  </div>
+
+  <!-- Blade -->
+  <div class="katana-container">
+    <div class="katana-wrapper">
+      <div class="blade" id="blade">
+        <div class="blade-glow" id="bladeGlow"></div>
+      </div>
+      <div class="katana-tsuba" id="ktsuba"></div>
+    </div>
+  </div>
+
+  <!-- Content overlay -->
+  <div class="katana-content" id="katanaContent">
+    <p class="katana-label">Volume II &ensp;·&ensp; Athena, 428 SM</p>
+    <div class="katana-quote">
+      "Pengetahuan adalah<br/>makanan jiwa."
+    </div>
+    <p class="katana-attr">— Plato</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     LAYER 3 — ARISTOTELES: Filsafat & Sains
+     ============================================================ -->
+<section class="philosopher-section" id="aristoteles">
+  <div class="phil-portrait-col" id="aristPortraitCol">
+    <div class="phil-portrait-inner" id="aristPortrait">
+      <img src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=900&q=80&fit=crop"
+           alt="Aristoteles"
+           style="filter: sepia(65%) contrast(1.2) brightness(0.8) hue-rotate(5deg);"/>
+      <div class="phil-portrait-overlay" style="background: linear-gradient(to right, transparent 50%, var(--navy-deep) 100%), linear-gradient(to bottom, var(--navy-deep) 0%, transparent 15%);"></div>
+    </div>
+    <!-- Gold particles -->
+    <canvas class="particles-canvas" id="aristParticles"></canvas>
+  </div>
+  <div class="phil-content-col">
+    <span class="phil-section-number">III</span>
+    <p class="phil-eyebrow reveal">Volume III &ensp;·&ensp; Stagira, 384 SM</p>
+    <h2 class="phil-name reveal reveal-delay-1">Aristoteles</h2>
+    <p class="phil-dates reveal reveal-delay-2">384 — 322 SM</p>
+    <blockquote class="phil-quote-block reveal reveal-delay-2">
+      <p class="phil-quote-text">"Akar dari pendidikan itu pahit,<br/>tetapi buahnya manis."</p>
+    </blockquote>
+    <p class="phil-category-title reveal reveal-delay-3">Sumber — Filsafat & Berpikir Kritis</p>
+    <div class="resources-grid" id="aristResources">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LAYER 4 — DA VINCI: Seni & Kreativitas
+     ============================================================ -->
+<section class="philosopher-section reverse" id="davinci" style="background: linear-gradient(135deg, #0D1526 0%, #111827 100%);">
+  <!-- Vitruvian Man SVG bg -->
+  <div class="vitruvian-bg">
+    <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="180" stroke="#C9A84C" stroke-width="0.5"/>
+      <rect x="60" y="60" width="280" height="280" stroke="#C9A84C" stroke-width="0.5"/>
+      <circle cx="200" cy="200" r="5" fill="#C9A84C" opacity="0.5"/>
+      <line x1="200" y1="20" x2="200" y2="380" stroke="#C9A84C" stroke-width="0.3" opacity="0.5"/>
+      <line x1="20" y1="200" x2="380" y2="200" stroke="#C9A84C" stroke-width="0.3" opacity="0.5"/>
+      <!-- stylized figure -->
+      <ellipse cx="200" cy="120" rx="22" ry="22" stroke="#C9A84C" stroke-width="0.8"/>
+      <line x1="200" y1="142" x2="200" y2="260" stroke="#C9A84C" stroke-width="0.8"/>
+      <line x1="130" y1="175" x2="270" y2="175" stroke="#C9A84C" stroke-width="0.8"/>
+      <line x1="200" y1="260" x2="155" y2="340" stroke="#C9A84C" stroke-width="0.8"/>
+      <line x1="200" y1="260" x2="245" y2="340" stroke="#C9A84C" stroke-width="0.8"/>
+      <!-- arms raised -->
+      <line x1="200" y1="160" x2="60" y2="220" stroke="#C9A84C" stroke-width="0.4" opacity="0.5"/>
+      <line x1="200" y1="160" x2="340" y2="220" stroke="#C9A84C" stroke-width="0.4" opacity="0.5"/>
+      <!-- legs spread -->
+      <line x1="200" y1="260" x2="115" y2="360" stroke="#C9A84C" stroke-width="0.4" opacity="0.5"/>
+      <line x1="200" y1="260" x2="285" y2="360" stroke="#C9A84C" stroke-width="0.4" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <div class="phil-portrait-col" id="davinciPortraitCol" style="order: 2;">
+    <div class="phil-portrait-inner" id="davinciPortrait">
+      <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=900&q=80&fit=crop"
+           alt="Da Vinci vibes"
+           style="filter: sepia(50%) contrast(1.1) brightness(0.9) hue-rotate(-10deg);"/>
+      <div class="phil-portrait-overlay" style="background: linear-gradient(to left, transparent 50%, var(--navy-deep) 100%), linear-gradient(to bottom, var(--navy-deep) 0%, transparent 15%);"></div>
+    </div>
+  </div>
+  <div class="phil-content-col" style="order: 1; background: transparent;">
+    <span class="phil-section-number">IV</span>
+    <p class="phil-eyebrow reveal">Volume IV &ensp;·&ensp; Vinci, 1452</p>
+    <h2 class="phil-name reveal reveal-delay-1">Leonardo<br/>da Vinci</h2>
+    <p class="phil-dates reveal reveal-delay-2">1452 — 1519</p>
+    <blockquote class="phil-quote-block reveal reveal-delay-2">
+      <p class="phil-quote-text">"Belajar tidak pernah menghabiskan pikiran."</p>
+    </blockquote>
+    <p class="phil-category-title reveal reveal-delay-3">Sumber — Seni & Kreativitas</p>
+    <div class="resources-grid" id="davinciResources">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LAYER 5 — IBN RUSHD: Teknologi & Coding
+     ============================================================ -->
+<section class="philosopher-section" id="ibnrushd" style="background: var(--navy-deep);">
+  <div class="phil-portrait-col" id="rushd-portrait-col">
+    <div class="phil-portrait-inner" id="rushdPortrait">
+      <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=900&q=80&fit=crop"
+           alt="Technology"
+           style="filter: sepia(40%) contrast(1.2) brightness(0.85) hue-rotate(180deg) saturate(0.7);"/>
+      <div class="phil-portrait-overlay" style="background: linear-gradient(to right, transparent 50%, var(--navy-deep) 100%), linear-gradient(to bottom, var(--navy-deep) 0%, transparent 15%);"></div>
+    </div>
+  </div>
+  <div class="phil-content-col">
+    <span class="phil-section-number">V</span>
+    <p class="phil-eyebrow reveal">Volume V &ensp;·&ensp; Córdoba, 1126</p>
+    <h2 class="phil-name reveal reveal-delay-1">Ibn Rushd<br/><em style="font-size: 0.7em; color: var(--sepia-mid);">Averroes</em></h2>
+    <p class="phil-dates reveal reveal-delay-2">1126 — 1198</p>
+    <blockquote class="phil-quote-block reveal reveal-delay-2">
+      <p class="phil-quote-text">"Pengetahuan adalah yang paling kuat dari semua kekuatan."</p>
+    </blockquote>
+    <p class="phil-category-title reveal reveal-delay-3">Sumber — Teknologi & Coding</p>
+    <div class="resources-grid" id="rushdResources">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LAYER 6 — ALL CATEGORIES DIRECTORY
+     ============================================================ -->
+<section id="categories">
+  <div class="categories-header">
+    <p class="categories-eyebrow reveal">Perpustakaan Lengkap</p>
+    <h2 class="categories-title reveal reveal-delay-1">
+      Sepuluh Pintu<br/><em>Menuju Pengetahuan</em>
+    </h2>
+    <p class="ornament reveal reveal-delay-2">✦ &ensp; ✦ &ensp; ✦</p>
+  </div>
+
+  <div class="category-tab-row" id="catTabs">
+    <!-- injected by JS -->
+  </div>
+
+  <div id="categoryPanels">
+    <!-- injected by JS -->
+  </div>
+</section>
+
+<!-- ============================================================
+     EPILOGUE
+     ============================================================ -->
+<section id="epilogue">
+  <div class="epilogue-glow"></div>
+  <div class="epilogue-rule reveal"></div>
+  <h2 class="epilogue-title reveal reveal-delay-1">
+    Perjalanan seribu mil<br/>dimulai dari <em>satu halaman.</em>
+  </h2>
+  <p class="epilogue-sub reveal reveal-delay-2">
+    SAGE adalah kurator, bukan pencipta.<br/>
+    Pengetahuan milik semua.
+  </p>
+  <p class="epilogue-brand">SAGE &ensp;·&ensp; MMXXVI</p>
+</section>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const DATA = {
+  aristoteles: [
+    { name: "Stanford Encyclopedia of Philosophy", desc: "Ensiklopedia filsafat paling komprehensif di internet, dikurasi akademisi kelas dunia.", badge: "Referensi", gem: "Hidden Gem" },
+    { name: "Internet Archive Texts", desc: "Jutaan buku & manuskrip kuno tersedia gratis, termasuk karya filsuf Yunani asli.", badge: "Arsip", gem: "" },
+    { name: "Philosophize This! Podcast", desc: "Pengenalan filsafat Barat dari awal, cocok untuk pemula hingga mahir.", badge: "Podcast", gem: "" },
+    { name: "Marginal Revolution University", desc: "Kursus ekonomi & pemikiran kritis dari profesor Tyler Cowen, gratis sepenuhnya.", badge: "Kursus", gem: "Hidden Gem" },
+    { name: "The School of Life", desc: "Video pendek tentang filsafat kehidupan sehari-hari dengan perspektif psikologis.", badge: "Video", gem: "" },
+    { name: "Gwern.net", desc: "Esai mendalam tentang statistik, psikologi, & epistemologi dari peneliti independen.", badge: "Esai", gem: "Hidden Gem" },
+  ],
+  davinci: [
+    { name: "Coursera — Arts & Humanities", desc: "Kursus seni dari universitas top dunia, audit gratis tanpa sertifikat.", badge: "Kursus", gem: "" },
+    { name: "The Art Assignment (YouTube)", desc: "PBS show yang menjelajahi seni kontemporer dengan konteks sejarah mendalam.", badge: "Video", gem: "Hidden Gem" },
+    { name: "Smarthistory", desc: "Sejarah seni terlengkap di internet — ribuan artikel dengan analisis visual.", badge: "Referensi", gem: "Hidden Gem" },
+    { name: "CreativeLive", desc: "Kelas kreatif langsung dari fotografer, desainer, dan seniman profesional.", badge: "Kursus", gem: "" },
+    { name: "Itch.io (Game Art Assets)", desc: "Ribuan aset visual gratis untuk belajar komposisi warna dan desain.", badge: "Aset", gem: "" },
+    { name: "Paul Graham's Essays", desc: "Tulisan paling tajam tentang kreativitas, inovasi, dan cara berpikir orisinal.", badge: "Esai", gem: "Hidden Gem" },
+  ],
+  rushd: [
+    { name: "The Odin Project", desc: "Kurikulum full-stack web dev paling lengkap — 100% gratis, open source.", badge: "Coding", gem: "" },
+    { name: "CS50 Harvard", desc: "Kursus ilmu komputer terbaik dunia dari Harvard, tersedia gratis di edX.", badge: "Kursus", gem: "" },
+    { name: "Roadmap.sh", desc: "Peta jalan visual untuk setiap jalur developer — frontend, backend, DevOps, dll.", badge: "Roadmap", gem: "Hidden Gem" },
+    { name: "Exercism.io", desc: "Latihan coding dengan mentor manusia nyata di 50+ bahasa pemrograman.", badge: "Latihan", gem: "Hidden Gem" },
+    { name: "Missing Semester (MIT)", desc: "Pelajaran alat developer yang tidak diajarkan di kelas: CLI, Git, scripting.", badge: "MIT", gem: "Hidden Gem" },
+    { name: "Every Layout (CSS)", desc: "Sistem layout CSS paling elegan — belajar desain web dari prinsip dasar.", badge: "CSS", gem: "Hidden Gem" },
+  ]
+};
+
+const CATEGORIES = [
+  {
+    id: "filsafat",
+    name: "Filsafat & Berpikir Kritis",
+    desc: "Mempertanyakan segalanya adalah awal dari kebijaksanaan.",
+    resources: [
+      { name: "Stanford Encyclopedia of Philosophy", desc: "Ensiklopedia filsafat paling otoritatif, dikurasi para akademisi Ivy League.", badge: "Ensiklopedia", gem: "Premier", url: "https://plato.stanford.edu" },
+      { name: "Philosophize This! Podcast", desc: "Sejarah filsafat Barat dari awal hingga kontemporer, mudah dicerna.", badge: "Podcast", gem: "", url: "https://www.philosophizethis.org" },
+      { name: "Gwern.net", desc: "Esai panjang tentang epistemologi, statistik, dan filsafat pikiran dari peneliti independen.", badge: "Esai", gem: "Hidden Gem", url: "https://gwern.net" },
+      { name: "History of Philosophy (Podcast)", desc: "Peter Adamson membahas seluruh sejarah filsafat, termasuk tradisi Islam & India.", badge: "Podcast", gem: "Hidden Gem", url: "https://historyofphilosophy.net" },
+      { name: "Internet Encyclopedia of Philosophy", desc: "Alternatif SEP yang lebih aksesibel dengan artikel peer-reviewed.", badge: "Referensi", gem: "", url: "https://iep.utm.edu" },
+      { name: "LessWrong", desc: "Komunitas epistemologi rasional dan pemikiran kritis — kualitas diskusi sangat tinggi.", badge: "Komunitas", gem: "Hidden Gem", url: "https://lesswrong.com" },
+      { name: "Philosophy Bites Podcast", desc: "Wawancara 20 menit dengan filsuf terkemuka dunia tentang satu topik spesifik.", badge: "Podcast", gem: "", url: "https://philosophybites.com" },
+      { name: "Marginal Revolution University", desc: "Pemikiran ekonomi & kritis dari Tyler Cowen & Alex Tabarrok.", badge: "Kursus", gem: "", url: "https://mruniversity.com" },
+      { name: "The Partially Examined Life", desc: "Podcast mendalam tentang teks filsafat klasik — format book club.", badge: "Podcast", gem: "Hidden Gem", url: "https://partiallyexaminedlife.com" },
+      { name: "Overcoming Bias (Robin Hanson)", desc: "Blog tentang bias kognitif, epistemologi, dan peramalan dari ekonom futurist.", badge: "Blog", gem: "Hidden Gem", url: "https://www.overcomingbias.com" },
+      { name: "Open Yale Courses — Philosophy", desc: "Kuliah filsafat dari professor Yale lengkap dengan video & transkrip.", badge: "Kursus", gem: "", url: "https://oyc.yale.edu" },
+      { name: "Project Gutenberg Philosophy", desc: "Ribuan teks filsafat klasik dalam domain publik, gratis.", badge: "Teks", gem: "", url: "https://www.gutenberg.org" },
+      { name: "Aeon Magazine", desc: "Esai panjang tentang filsafat, psikologi & sains — editorial kelas tinggi.", badge: "Majalah", gem: "", url: "https://aeon.co" },
+      { name: "1000-Word Philosophy", desc: "Setiap topik filsafat dijelaskan dalam 1000 kata — singkat namun substansial.", badge: "Esai", gem: "Hidden Gem", url: "https://1000wordphilosophy.com" },
+      { name: "Existential Comics", desc: "Memahami filsafat lewat komik — cara belajar yang menghibur dan akurat.", badge: "Komik", gem: "Hidden Gem", url: "https://existentialcomics.com" },
+    ]
+  },
+  {
+    id: "sains",
+    name: "Sains & Matematika",
+    desc: "Alam semesta berbicara dalam bahasa matematika.",
+    resources: [
+      { name: "Khan Academy", desc: "Matematika dari dasar hingga kalkulus lanjut — gratis, lengkap, terstruktur.", badge: "Kursus", gem: "", url: "https://khanacademy.org" },
+      { name: "MIT OpenCourseWare", desc: "Seluruh kurikulum MIT tersedia gratis — fisika, kimia, biologi, matematika.", badge: "MIT", gem: "", url: "https://ocw.mit.edu" },
+      { name: "3Blue1Brown (YouTube)", desc: "Matematika divisualisasikan dengan indah — aljabar linear, kalkulus, topologi.", badge: "Video", gem: "", url: "https://www.3blue1brown.com" },
+      { name: "Brilliant.org", desc: "Belajar STEM lewat pemecahan masalah interaktif — mode gratis tersedia.", badge: "Interaktif", gem: "", url: "https://brilliant.org" },
+      { name: "arxiv-sanity.com", desc: "Interface yang lebih mudah untuk mengeksplorasi preprint riset terbaru di arxiv.", badge: "Riset", gem: "Hidden Gem", url: "https://arxiv-sanity-lite.com" },
+      { name: "Quanta Magazine", desc: "Jurnalisme sains kelas dunia — fisika, biologi, matematika, komputer.", badge: "Majalah", gem: "", url: "https://quantamagazine.org" },
+      { name: "Paul's Online Math Notes", desc: "Catatan matematika universitas paling lengkap dan terstruktur di internet.", badge: "Catatan", gem: "Hidden Gem", url: "https://tutorial.math.lamar.edu" },
+      { name: "StatQuest (YouTube)", desc: "Statistik dan machine learning dijelaskan dengan sangat jelas — visualisasi brilian.", badge: "Video", gem: "Hidden Gem", url: "https://statquest.org" },
+      { name: "Science Daily", desc: "Ringkasan harian penelitian saintifik terbaru dari universitas seluruh dunia.", badge: "Berita", gem: "", url: "https://sciencedaily.com" },
+      { name: "Numberphile (YouTube)", desc: "Keindahan dan keajaiban bilangan — matematika yang mengasyikkan.", badge: "Video", gem: "", url: "https://numberphile.com" },
+      { name: "The Feynman Lectures", desc: "Kuliah fisika legendaris Richard Feynman tersedia gratis online.", badge: "Kuliah", gem: "", url: "https://feynmanlectures.caltech.edu" },
+      { name: "Biology Online", desc: "Kamus biologi terlengkap dengan artikel mendalam — referensi akademis.", badge: "Referensi", gem: "", url: "https://biology-online.org" },
+      { name: "Seeing Theory (Brown Univ.)", desc: "Statistik dan probabilitas divisualisasikan secara interaktif — sangat memukau.", badge: "Visual", gem: "Hidden Gem", url: "https://seeing-theory.brown.edu" },
+      { name: "Coursera Science Courses", desc: "Kursus sains dari Johns Hopkins, Duke, Michigan — audit gratis.", badge: "Kursus", gem: "", url: "https://coursera.org" },
+      { name: "Nrich Maths", desc: "Soal dan enrichment matematika dari Cambridge — untuk semua level.", badge: "Latihan", gem: "Hidden Gem", url: "https://nrich.maths.org" },
+    ]
+  },
+  {
+    id: "sejarah",
+    name: "Sejarah & Peradaban",
+    desc: "Mereka yang tidak belajar sejarah dikutuk untuk mengulanginya.",
+    resources: [
+      { name: "World History Encyclopedia", desc: "Ensiklopedia sejarah dunia terlengkap — open access, bukan Wikipedia.", badge: "Ensiklopedia", gem: "", url: "https://worldhistory.org" },
+      { name: "Dan Carlin's Hardcore History", desc: "Podcast sejarah epik — setiap episode seperti buku audiobook 6 jam.", badge: "Podcast", gem: "", url: "https://dancarlin.com/hardcore-history-series/" },
+      { name: "Historymap.io", desc: "Jelajahi sejarah dunia secara interaktif lewat peta geografis.", badge: "Peta", gem: "Hidden Gem", url: "https://historymap.io" },
+      { name: "The Great Courses (Free Trials)", desc: "Kuliah sejarah dari para professor terkemuka — konten berkualitas tinggi.", badge: "Kursus", gem: "", url: "https://thegreatcourses.com" },
+      { name: "Internet History Sourcebooks", desc: "Koleksi sumber primer sejarah dari Fordham University — teks asli sejarah.", badge: "Sumber", gem: "Hidden Gem", url: "https://sourcebooks.fordham.edu" },
+      { name: "Crash Course History (YouTube)", desc: "Sejarah dunia dirangkum dengan cerdas dan visual yang kuat.", badge: "Video", gem: "", url: "https://www.youtube.com/@crashcourse" },
+      { name: "Marginal Revolution", desc: "Blog Tyler Cowen — perspektif ekonomi-sejarah yang selalu segar dan orisinal.", badge: "Blog", gem: "Hidden Gem", url: "https://marginalrevolution.com" },
+      { name: "Khan Academy History", desc: "Sejarah dunia terstruktur dari prasejarah hingga modern.", badge: "Kursus", gem: "", url: "https://khanacademy.org/humanities/world-history" },
+      { name: "Ancient History Encyclopedia", desc: "Khusus sejarah kuno: Yunani, Roma, Mesir, Mesopotamia, dll.", badge: "Referensi", gem: "", url: "https://worldhistory.org/Ancient_History/" },
+      { name: "JSTOR (Free Access)", desc: "Akses gratis terbatas ke jurnal akademis sejarah dan ilmu sosial.", badge: "Jurnal", gem: "", url: "https://jstor.org" },
+      { name: "The History Manifesto", desc: "E-book terbuka tentang peran sejarah dalam dunia modern — Guldi & Armitage.", badge: "Buku", gem: "Hidden Gem", url: "https://historymanifesto.cambridge.org" },
+      { name: "Europeana Collections", desc: "Jutaan artefak digital dari museum dan arsip seluruh Eropa.", badge: "Arsip", gem: "Hidden Gem", url: "https://europeana.eu" },
+      { name: "Digital History (Univ. Houston)", desc: "Panduan sejarah Amerika dengan sumber primer digital.", badge: "Panduan", gem: "", url: "https://digitalhistory.uh.edu" },
+      { name: "Old Maps Online", desc: "Cari peta sejarah dari koleksi perpustakaan seluruh dunia.", badge: "Peta", gem: "Hidden Gem", url: "https://www.oldmapsonline.org" },
+      { name: "History Today", desc: "Majalah sejarah bergengsi Inggris — arsip artikel tersedia gratis.", badge: "Majalah", gem: "", url: "https://historytoday.com" },
+    ]
+  },
+  {
+    id: "sastra",
+    name: "Sastra & Menulis",
+    desc: "Kata adalah senjata paling ampuh yang pernah diciptakan manusia.",
+    resources: [
+      { name: "Project Gutenberg", desc: "70,000+ buku sastra klasik domain publik — gratis sepenuhnya.", badge: "Perpustakaan", gem: "", url: "https://gutenberg.org" },
+      { name: "Standard Ebooks", desc: "Reformatting sastra klasik menjadi ebook berkualitas tinggi — layout profesional.", badge: "Ebook", gem: "Hidden Gem", url: "https://standardebooks.org" },
+      { name: "The Millions", desc: "Blog sastra yang menampilkan resensi dan esai tentang buku terbaik.", badge: "Blog", gem: "Hidden Gem", url: "https://themillions.com" },
+      { name: "Marginalia Search", desc: "Mesin pencari yang memprioritaskan konten orisinal & akademis, bukan SEO.", badge: "Pencarian", gem: "Hidden Gem", url: "https://search.marginalia.nu" },
+      { name: "LitCharts", desc: "Panduan analisis sastra mendalam — lebih baik dari SparkNotes.", badge: "Analisis", gem: "", url: "https://litcharts.com" },
+      { name: "The Writer's Almanac", desc: "Puisi harian dan cerita tentang penulis — dikurasi Garrison Keillor.", badge: "Puisi", gem: "Hidden Gem", url: "https://writersalmanac.org" },
+      { name: "Paul Graham Essays", desc: "Esai menulis paling berpengaruh tentang cara berpikir jernih lewat tulisan.", badge: "Esai", gem: "Hidden Gem", url: "https://paulgraham.com/articles.html" },
+      { name: "The Creative Penn", desc: "Resource menulis fiksi dan non-fiksi dari Joanna Penn — sangat praktis.", badge: "Menulis", gem: "", url: "https://thecreativepenn.com" },
+      { name: "Poetry Foundation", desc: "Ribuan puisi dari seluruh zaman — database puisi terbesar di internet.", badge: "Puisi", gem: "", url: "https://poetryfoundation.org" },
+      { name: "Hemingway Editor (App)", desc: "Aplikasi web yang membantu menulis dengan jelas dan ringkas.", badge: "Alat", gem: "", url: "https://hemingwayapp.com" },
+      { name: "Open Library", desc: "Perpustakaan digital gratis dari Internet Archive — pinjam buku online.", badge: "Perpustakaan", gem: "", url: "https://openlibrary.org" },
+      { name: "Substack Discovery", desc: "Temukan newsletter penulis independen terbaik di berbagai topik.", badge: "Newsletter", gem: "", url: "https://substack.com/discover" },
+      { name: "Write of Passage (Blog)", desc: "Esai dan panduan tentang menulis di internet era modern.", badge: "Menulis", gem: "Hidden Gem", url: "https://writeofpassage.school/blog" },
+      { name: "Librivox", desc: "Audiobook buku klasik domain publik — dibacakan sukarelawan.", badge: "Audio", gem: "", url: "https://librivox.org" },
+      { name: "Story Grid", desc: "Metodologi analisis dan penulisan cerita dari editor buku profesional.", badge: "Menulis", gem: "Hidden Gem", url: "https://storygrid.com" },
+    ]
+  },
+  {
+    id: "teknologi",
+    name: "Teknologi & Coding",
+    desc: "Kode adalah bahasa puisi abad ke-21.",
+    resources: [
+      { name: "The Odin Project", desc: "Kurikulum full-stack web dev paling lengkap — 100% gratis, open source.", badge: "Coding", gem: "", url: "https://theodinproject.com" },
+      { name: "CS50 Harvard", desc: "Kursus ilmu komputer terbaik dunia dari Harvard, tersedia gratis di edX.", badge: "Kursus", gem: "", url: "https://cs50.harvard.edu" },
+      { name: "Roadmap.sh", desc: "Peta jalan visual untuk setiap jalur developer — frontend, backend, DevOps.", badge: "Roadmap", gem: "Hidden Gem", url: "https://roadmap.sh" },
+      { name: "Exercism.io", desc: "Latihan coding dengan mentor manusia nyata di 50+ bahasa pemrograman.", badge: "Latihan", gem: "Hidden Gem", url: "https://exercism.io" },
+      { name: "Missing Semester (MIT)", desc: "Alat developer yang tidak diajarkan di kelas: CLI, Git, Vim, scripting.", badge: "MIT", gem: "Hidden Gem", url: "https://missing.csail.mit.edu" },
+      { name: "Every Layout (CSS)", desc: "Sistem layout CSS dari prinsip dasar — cara terbaik memahami desain web.", badge: "CSS", gem: "Hidden Gem", url: "https://every-layout.dev" },
+      { name: "Refactoring Guru", desc: "Design patterns dan refactoring dijelaskan dengan visual yang sangat jelas.", badge: "Arsitektur", gem: "Hidden Gem", url: "https://refactoring.guru" },
+      { name: "Developer.mozilla.org (MDN)", desc: "Dokumentasi web paling komprehensif — referensi wajib setiap developer.", badge: "Referensi", gem: "", url: "https://developer.mozilla.org" },
+      { name: "Fireship.io", desc: "Video coding singkat dan padat — belajar teknologi baru dalam 100 detik.", badge: "Video", gem: "", url: "https://fireship.io" },
+      { name: "Patterns.dev", desc: "Design patterns React dan JavaScript modern — open access dari Google.", badge: "Patterns", gem: "Hidden Gem", url: "https://patterns.dev" },
+      { name: "High Scalability Blog", desc: "Studi arsitektur sistem skala besar dari perusahaan teknologi terbesar.", badge: "Arsitektur", gem: "Hidden Gem", url: "https://highscalability.com" },
+      { name: "freeCodeCamp", desc: "Kurikulum coding gratis dengan sertifikasi yang diakui industri.", badge: "Kursus", gem: "", url: "https://freecodecamp.org" },
+      { name: "Hacker News", desc: "Agregator berita teknologi & startup dari Y Combinator — diskusi berkualitas.", badge: "Komunitas", gem: "", url: "https://news.ycombinator.com" },
+      { name: "Teach Yourself CS", desc: "Kurikulum ilmu komputer self-taught yang direkomendasikan para engineer top.", badge: "Roadmap", gem: "Hidden Gem", url: "https://teachyourselfcs.com" },
+      { name: "Mostly Adequate (FP JS)", desc: "Buku interaktif tentang functional programming dalam JavaScript.", badge: "Buku", gem: "Hidden Gem", url: "https://mostly-adequate.gitbook.io" },
+    ]
+  },
+  {
+    id: "kesehatan",
+    name: "Kesehatan & Pikiran",
+    desc: "Pikiran yang sehat dalam tubuh yang sehat — mens sana in corpore sano.",
+    resources: [
+      { name: "Huberman Lab Podcast", desc: "Neurosains untuk kehidupan sehari-hari — tidur, fokus, olahraga, stres.", badge: "Podcast", gem: "", url: "https://hubermanlab.com" },
+      { name: "Examine.com", desc: "Database suplemen dan nutrisi berbasis penelitian — tanpa iklan, tanpa bias.", badge: "Sains", gem: "", url: "https://examine.com" },
+      { name: "Ness Labs", desc: "Newsletter dan artikel tentang neurosains, mindfulness, dan produktivitas.", badge: "Newsletter", gem: "Hidden Gem", url: "https://nesslabs.com" },
+      { name: "Untools.co", desc: "Koleksi mental model dan framework berpikir untuk keputusan dan masalah.", badge: "Alat", gem: "Hidden Gem", url: "https://untools.co" },
+      { name: "The Art & Science of a Happy Life", desc: "Podcast tentang psikologi positif berbasis riset dari Laurie Santos (Yale).", badge: "Podcast", gem: "", url: "https://www.happinesslab.fm" },
+      { name: "Medline Plus (NIH)", desc: "Informasi kesehatan terverifikasi medis dari National Institutes of Health.", badge: "Medis", gem: "", url: "https://medlineplus.gov" },
+      { name: "Greater Good Science Center", desc: "Riset kebahagiaan, empati, dan kesejahteraan dari UC Berkeley.", badge: "Riset", gem: "Hidden Gem", url: "https://greatergood.berkeley.edu" },
+      { name: "Psych Central", desc: "Sumber daya kesehatan mental yang komprehensif — artikel berbasis klinis.", badge: "Mental", gem: "", url: "https://psychcentral.com" },
+      { name: "Centr (Free Resources)", desc: "Program kesehatan holistik dari Chris Hemsworth — beberapa konten gratis.", badge: "Program", gem: "", url: "https://centr.com" },
+      { name: "Brain.fm", desc: "Musik berbasis neurosains untuk fokus dan tidur — uji coba gratis.", badge: "Alat", gem: "Hidden Gem", url: "https://brain.fm" },
+      { name: "Yoga with Adriene (YouTube)", desc: "Yoga untuk semua level — gratis, hangat, dan tidak menghakimi.", badge: "Video", gem: "", url: "https://yogawithadriene.com" },
+      { name: "Insight Timer", desc: "Aplikasi meditasi terbesar — ribuan meditasi gratis dari guru di seluruh dunia.", badge: "Meditasi", gem: "", url: "https://insighttimer.com" },
+      { name: "The Model Health Show", desc: "Podcast kesehatan holistik terbaik — nutrisi, olahraga, tidur, mindset.", badge: "Podcast", gem: "", url: "https://themodelhealthshow.com" },
+      { name: "PsyArXiv", desc: "Preprint penelitian psikologi terbaru — akses gratis sebelum peer review.", badge: "Riset", gem: "Hidden Gem", url: "https://psyarxiv.com" },
+      { name: "Athlete.com Free Articles", desc: "Panduan kebugaran berbasis olahraga profesional.", badge: "Kebugaran", gem: "", url: "https://barbend.com" },
+    ]
+  },
+  {
+    id: "ekonomi",
+    name: "Ekonomi & Keuangan",
+    desc: "Memahami uang berarti memahami dunia modern.",
+    resources: [
+      { name: "Khan Academy Economics", desc: "Makroekonomi dan mikroekonomi dari dasar — gratis dan terstruktur.", badge: "Kursus", gem: "", url: "https://khanacademy.org/economics-finance-domain" },
+      { name: "Marginal Revolution University", desc: "Ekonomi dari Tyler Cowen & Alex Tabarrok — pengajar terbaik di bidangnya.", badge: "Kursus", gem: "Hidden Gem", url: "https://mruniversity.com" },
+      { name: "Investopedia", desc: "Ensiklopedia keuangan terlengkap — dari saham hingga derivatif.", badge: "Referensi", gem: "", url: "https://investopedia.com" },
+      { name: "The Big Picture (Barry Ritholtz)", desc: "Blog dan podcast tentang investasi dan ekonomi makro dari Wall Street veteran.", badge: "Blog", gem: "Hidden Gem", url: "https://ritholtz.com" },
+      { name: "Planet Money (NPR)", desc: "Podcast yang menjelaskan cara kerja ekonomi dengan cerita yang menarik.", badge: "Podcast", gem: "", url: "https://npr.org/podcasts/510289/planet-money" },
+      { name: "EconLib", desc: "Library of Economics and Liberty — ensiklopedia ekonomi liberal gratis.", badge: "Referensi", gem: "Hidden Gem", url: "https://econlib.org" },
+      { name: "FRED Economic Data", desc: "Database data ekonomi AS dan global dari Federal Reserve St. Louis.", badge: "Data", gem: "Hidden Gem", url: "https://fred.stlouisfed.org" },
+      { name: "Patrick McKenzie Blog", desc: "Esai mendalam tentang bisnis SaaS, negosiasi, dan keuangan pribadi.", badge: "Esai", gem: "Hidden Gem", url: "https://kalzumeus.com" },
+      { name: "Bogleheads Wiki", desc: "Investasi indeks jangka panjang — filosofi Jack Bogle yang terbukti.", badge: "Investasi", gem: "", url: "https://bogleheads.org/wiki" },
+      { name: "Finshots", desc: "Newsletter keuangan harian dalam bahasa sederhana — konteks India & global.", badge: "Newsletter", gem: "Hidden Gem", url: "https://finshots.in" },
+      { name: "Money Stuff (Bloomberg Free)", desc: "Newsletter Matt Levine — jurnalisme keuangan paling cerdas yang ada.", badge: "Newsletter", gem: "Hidden Gem", url: "https://www.bloomberg.com/opinion/authors/ARbTQlRLRjE/matthew-s-levine" },
+      { name: "The Financial Diet", desc: "Personal finance untuk generasi muda — realitis dan tidak menghakimi.", badge: "Personal", gem: "", url: "https://thefinancialdiet.com" },
+      { name: "Macro Trends", desc: "Grafik dan data makroekonomi historis — visualisasi tren panjang.", badge: "Data", gem: "Hidden Gem", url: "https://macrotrends.net" },
+      { name: "Open Textbook Library — Econ", desc: "Buku teks ekonomi terbuka dan gratis dari universitas terkemuka.", badge: "Buku", gem: "", url: "https://open.umn.edu" },
+      { name: "Acquired Podcast", desc: "Analisis mendalam tentang perusahaan teknologi dan bisnis besar dunia.", badge: "Podcast", gem: "Hidden Gem", url: "https://acquired.fm" },
+    ]
+  },
+  {
+    id: "seni",
+    name: "Seni & Kreativitas",
+    desc: "Seni adalah cara terpendek menuju jiwa manusia.",
+    resources: [
+      { name: "Smarthistory", desc: "Sejarah seni terlengkap di internet — ribuan artikel dengan analisis visual profesional.", badge: "Referensi", gem: "Hidden Gem", url: "https://smarthistory.org" },
+      { name: "Google Arts & Culture", desc: "Tur virtual museum terbaik dunia — resolusi ultra-tinggi karya seni.", badge: "Museum", gem: "", url: "https://artsandculture.google.com" },
+      { name: "The Art Assignment (YouTube)", desc: "PBS show yang menjelajahi seni kontemporer dengan konteks sejarah mendalam.", badge: "Video", gem: "Hidden Gem", url: "https://youtube.com/@TheArtAssignment" },
+      { name: "Drawspace", desc: "Pelajaran menggambar terstruktur dari dasar — ratusan tutorial gratis.", badge: "Tutorial", gem: "Hidden Gem", url: "https://drawspace.com" },
+      { name: "Proko (YouTube)", desc: "Pelajaran anatomi dan menggambar figur manusia dari artis profesional.", badge: "Video", gem: "", url: "https://youtube.com/@ProkoTV" },
+      { name: "Coursera Arts & Humanities", desc: "Kursus seni dari universitas top — audit gratis.", badge: "Kursus", gem: "", url: "https://coursera.org/browse/arts-and-humanities" },
+      { name: "Canva Design School", desc: "Pelajaran desain grafis praktis — teori warna, tipografi, komposisi.", badge: "Desain", gem: "", url: "https://designschool.canva.com" },
+      { name: "Interaction Design Foundation", desc: "Kursus UX/UI dari komunitas desainer terbesar di dunia.", badge: "UX", gem: "Hidden Gem", url: "https://interaction-design.org" },
+      { name: "SketchBook (Free App)", desc: "Aplikasi menggambar digital profesional — gratis untuk penggunaan dasar.", badge: "Alat", gem: "", url: "https://sketchbook.com" },
+      { name: "The Futur (YouTube)", desc: "Bisnis desain dan kreativitas — Chris Do mengajar dengan cara yang menginspirasi.", badge: "Video", gem: "", url: "https://youtube.com/@thefutur" },
+      { name: "Museums Victoria Collections", desc: "Ratusan ribu objek seni dan sejarah natural dari museum Melbourne.", badge: "Koleksi", gem: "Hidden Gem", url: "https://collections.museumsvictoria.com.au" },
+      { name: "Artsteps", desc: "Buat galeri virtual 3D sendiri — platform eksplorasi karya seni.", badge: "Galeri", gem: "Hidden Gem", url: "https://artsteps.com" },
+      { name: "Color & Light (Book)", desc: "Buku legendaris James Gurney tentang teori warna dan cahaya untuk pelukis.", badge: "Buku", gem: "", url: "https://gurneyjourneypress.com" },
+      { name: "Creative Bloq", desc: "Tips dan inspirasi desain, tipografi, dan seni digital dari komunitas global.", badge: "Komunitas", gem: "", url: "https://creativebloq.com" },
+      { name: "Figma Community", desc: "Ribuan template dan UI kit desain gratis dari komunitas Figma.", badge: "Alat", gem: "", url: "https://figma.com/community" },
+    ]
+  },
+  {
+    id: "bahasa",
+    name: "Bahasa",
+    desc: "Setiap bahasa adalah jendela menuju dunia yang berbeda.",
+    resources: [
+      { name: "Duolingo", desc: "Belajar bahasa dengan gamifikasi — konsisten adalah kuncinya.", badge: "App", gem: "", url: "https://duolingo.com" },
+      { name: "Anki (Spaced Repetition)", desc: "Flashcard dengan spaced repetition — cara paling efisien menghafal kosakata.", badge: "Alat", gem: "Hidden Gem", url: "https://apps.ankiweb.net" },
+      { name: "Language Transfer (Free Audio)", desc: "Kursus audio gratis yang mengajarkan 'cara berpikir' dalam bahasa target.", badge: "Audio", gem: "Hidden Gem", url: "https://languagetransfer.org" },
+      { name: "Dreaming Spanish (YouTube)", desc: "Metode comprehensible input — belajar Spanyol dengan menonton video.", badge: "Video", gem: "Hidden Gem", url: "https://youtube.com/@DreamingSpanish" },
+      { name: "Forvo", desc: "Database pengucapan kata dari penutur asli — 6 juta kata lebih.", badge: "Pengucapan", gem: "Hidden Gem", url: "https://forvo.com" },
+      { name: "Clozemaster", desc: "Latihan kosakata tingkat lanjut dalam konteks kalimat nyata.", badge: "Latihan", gem: "Hidden Gem", url: "https://clozemaster.com" },
+      { name: "BBC Languages (Archive)", desc: "Kursus bahasa dari BBC — tersedia gratis dalam arsip.", badge: "Kursus", gem: "", url: "https://bbc.co.uk/languages" },
+      { name: "Italki", desc: "Temukan tutor bahasa asli untuk sesi percakapan — mulai dari harga terjangkau.", badge: "Tutor", gem: "", url: "https://italki.com" },
+      { name: "LingQ", desc: "Belajar bahasa lewat konten asli — buku, podcast, berita dalam bahasa target.", badge: "App", gem: "", url: "https://lingq.com" },
+      { name: "Assimil (Method)", desc: "Metode belajar bahasa klasik Prancis — tersedia buku digital.", badge: "Buku", gem: "", url: "https://assimil.com" },
+      { name: "News in Slow (Podcast)", desc: "Berita dalam bahasa Spanyol/Prancis/Jerman dengan kecepatan lambat.", badge: "Podcast", gem: "", url: "https://newsinslowspanish.com" },
+      { name: "Tatoeba", desc: "Database kalimat contoh dalam ratusan bahasa — open source.", badge: "Data", gem: "Hidden Gem", url: "https://tatoeba.org" },
+      { name: "WordReference Forums", desc: "Forum tanya-jawab terjemahan dengan penutur asli — sangat reliabel.", badge: "Forum", gem: "", url: "https://forum.wordreference.com" },
+      { name: "The Glossika Method", desc: "Latihan berbicara lewat pengulangan kalimat — efektif untuk fluency.", badge: "Metode", gem: "Hidden Gem", url: "https://ai.glossika.com" },
+      { name: "Speechling", desc: "Latihan pengucapan dengan umpan balik dari coach manusia nyata.", badge: "Pengucapan", gem: "Hidden Gem", url: "https://speechling.com" },
+    ]
+  },
+  {
+    id: "pengembangandiri",
+    name: "Pengembangan Diri",
+    desc: "Jadilah versi terbaik dari dirimu — setiap harinya.",
+    resources: [
+      { name: "James Clear (Atomic Habits)", desc: "Newsletter dan artikel tentang habit, pengambilan keputusan, dan identitas.", badge: "Newsletter", gem: "", url: "https://jamesclear.com/articles" },
+      { name: "Farnam Street Blog (fs.blog)", desc: "Mental model, pemikiran jernih, dan keputusan — salah satu blog terbaik di internet.", badge: "Blog", gem: "", url: "https://fs.blog" },
+      { name: "Tim Ferriss Blog", desc: "Ekperimen kehidupan, wawancara performa tinggi, dan alat produktivitas.", badge: "Blog", gem: "", url: "https://tim.blog" },
+      { name: "Ness Labs", desc: "Neurosains diterapkan untuk belajar dan kreativitas — tulisan berkelas.", badge: "Newsletter", gem: "Hidden Gem", url: "https://nesslabs.com" },
+      { name: "Ribbonfarm (Venkatesh Rao)", desc: "Esai mendalam tentang karier, dunia, dan cara berpikir orisinal.", badge: "Blog", gem: "Hidden Gem", url: "https://ribbonfarm.com" },
+      { name: "Coursera Personal Development", desc: "Kursus kepemimpinan, manajemen waktu, dan komunikasi dari universitas top.", badge: "Kursus", gem: "", url: "https://coursera.org/browse/personal-development" },
+      { name: "Psyche (Aeon's sister site)", desc: "Panduan praktis psikologi untuk kehidupan yang lebih baik — peer-reviewed.", badge: "Panduan", gem: "Hidden Gem", url: "https://psyche.co" },
+      { name: "TED Talks (Curated)", desc: "Pilihan TED terbaik tentang pikiran, kreativitas, dan pertumbuhan manusia.", badge: "Video", gem: "", url: "https://ted.com/talks" },
+      { name: "Huberman Lab — Focus", desc: "Episode khusus tentang meningkatkan fokus dan konsentrasi secara ilmiah.", badge: "Podcast", gem: "", url: "https://hubermanlab.com/tools-to-enhance-working-memory" },
+      { name: "Ultraworking", desc: "Teknik bekerja dalam sprint terstruktur — produktivitas berbasis riset.", badge: "Produktivitas", gem: "Hidden Gem", url: "https://ultraworking.com" },
+      { name: "The Art of Manliness (Blog)", desc: "Panduan kehidupan praktis berbasis stoikisme dan kebajikan klasik.", badge: "Blog", gem: "", url: "https://artofmanliness.com" },
+      { name: "Derek Sivers (Articles)", desc: "Tulisan pendek dan padat tentang hidup, bisnis, dan pemikiran orisinal.", badge: "Esai", gem: "Hidden Gem", url: "https://sive.rs/articles" },
+      { name: "Existential Kink (Newsletter)", desc: "Psikologi Jungian diterapkan untuk pertumbuhan pribadi yang radikal.", badge: "Newsletter", gem: "Hidden Gem", url: "https://carolinedonner.com" },
+      { name: "Scott Young (Blog)", desc: "Belajar ultrafast dan pengembangan karier berbasis psikologi kognitif.", badge: "Blog", gem: "Hidden Gem", url: "https://scotthyoung.com/blog" },
+      { name: "Supermemo.com Guru", desc: "Panduan belajar efektif dari Piotr Wozniak, penemu spaced repetition.", badge: "Metode", gem: "Hidden Gem", url: "https://super-memory.com/english/contents.htm" },
+    ]
+  }
+];
+
+/* ============================================================
+   CURSOR
+   ============================================================ */
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+function animCursor() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  cursorRing.style.left = rx + 'px';
+  cursorRing.style.top = ry + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+
+/* ============================================================
+   3D TILT — Hero Socrates
+   ============================================================ */
+const heroPortrait = document.getElementById('heroPortrait');
+document.addEventListener('mousemove', e => {
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  const dx = (e.clientX - cx) / cx;
+  const dy = (e.clientY - cy) / cy;
+  heroPortrait.style.transform = `rotateY(${dx * 8}deg) rotateX(${-dy * 5}deg)`;
+});
+
+/* ============================================================
+   SCROLL PARALLAX — Hero bg layer
+   ============================================================ */
+function updateParallax() {
+  const sy = window.scrollY;
+  if (heroPortrait) {
+    heroPortrait.style.transform =
+      `translateY(${sy * 0.25}px) ` +
+      heroPortrait.style.transform.replace(/translateY\([^)]*\)\s*/g, '');
+  }
+}
+
+/* ============================================================
+   KATANA SCROLL ANIMATION
+   ============================================================ */
+const blade = document.getElementById('blade');
+const bladeGlow = document.getElementById('bladeGlow');
+const ktsuba = document.getElementById('ktsuba');
+const katanaPortraitWrap = document.getElementById('katanaPortraitWrap');
+const katanaContent = document.getElementById('katanaContent');
+const katanaSection = document.getElementById('katanaSection');
+
+function updateKatana() {
+  const rect = katanaSection.getBoundingClientRect();
+  const vh = window.innerHeight;
+  // Progress: 0 when section enters, 1 when section top hits center
+  let prog = 1 - (rect.top / vh);
+  prog = Math.max(0, Math.min(1, prog));
+  const pct = prog * 100;
+  blade.style.width = pct + '%';
+  if (prog > 0.05) {
+    bladeGlow.style.opacity = '1';
+    ktsuba.style.opacity = '1';
+  } else {
+    bladeGlow.style.opacity = '0';
+    ktsuba.style.opacity = '0';
+  }
+  // Portrait reveals behind blade
+  katanaPortraitWrap.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+  // Content fades in at 50%
+  if (prog > 0.5) {
+    katanaContent.classList.add('visible');
+  } else {
+    katanaContent.classList.remove('visible');
+  }
+}
+
+/* ============================================================
+   3D TILT — Philosopher portraits
+   ============================================================ */
+function setupPhilTilt(colId, portraitId) {
+  const col = document.getElementById(colId);
+  const portrait = document.getElementById(portraitId);
+  if (!col || !portrait) return;
+  document.addEventListener('mousemove', e => {
+    const rect = col.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = (e.clientX - cx) / (rect.width / 2);
+    const dy = (e.clientY - cy) / (rect.height / 2);
+    portrait.style.transform = `rotateY(${dx * 6}deg) rotateX(${-dy * 4}deg) scale(1.04)`;
+  });
+}
+setupPhilTilt('aristPortraitCol', 'aristPortrait');
+setupPhilTilt('davinciPortraitCol', 'davinciPortrait');
+setupPhilTilt('rushd-portrait-col', 'rushdPortrait');
+
+/* ============================================================
+   KATANA TILT
+   ============================================================ */
+const katanaPortrait = document.getElementById('katanaPortrait');
+document.addEventListener('mousemove', e => {
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  const dx = (e.clientX - cx) / cx;
+  const dy = (e.clientY - cy) / cy;
+  katanaPortrait.style.transform = `rotateY(${dx * 5}deg) rotateX(${-dy * 3}deg)`;
+});
+
+/* ============================================================
+   GOLD PARTICLES on Aristoteles section
+   ============================================================ */
+function createParticles(canvasId) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const particles = [];
+  function resize() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < 40; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height + canvas.height,
+      r: Math.random() * 2 + 0.5,
+      speed: Math.random() * 0.4 + 0.1,
+      opacity: Math.random(),
+      twinkle: Math.random() * Math.PI * 2,
+    });
+  }
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.y -= p.speed;
+      p.twinkle += 0.02;
+      p.opacity = 0.3 + Math.abs(Math.sin(p.twinkle)) * 0.5;
+      if (p.y < -10) {
+        p.y = canvas.height + 10;
+        p.x = Math.random() * canvas.width;
+      }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(201, 168, 76, ${p.opacity})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+createParticles('aristParticles');
+
+/* ============================================================
+   INJECT RESOURCE CARDS — Philosopher Sections
+   ============================================================ */
+function renderPhilCards(containerId, items) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = items.map((r, i) => `
+    <a class="resource-card" href="#" style="transition-delay: ${i * 0.06}s">
+      ${r.gem ? `<span class="card-gem">✦ ${r.gem}</span>` : ''}
+      <span class="card-badge">${r.badge}</span>
+      <div class="card-name">${r.name}</div>
+      <div class="card-desc">${r.desc}</div>
+    </a>
+  `).join('');
+}
+renderPhilCards('aristResources', DATA.aristoteles);
+renderPhilCards('davinciResources', DATA.davinci);
+renderPhilCards('rushdResources', DATA.rushd);
+
+/* ============================================================
+   INJECT CATEGORIES
+   ============================================================ */
+const catTabs = document.getElementById('catTabs');
+const categoryPanels = document.getElementById('categoryPanels');
+
+CATEGORIES.forEach((cat, i) => {
+  // Tab
+  const tab = document.createElement('button');
+  tab.className = 'cat-tab' + (i === 0 ? ' active' : '');
+  tab.textContent = cat.name;
+  tab.dataset.cat = cat.id;
+  catTabs.appendChild(tab);
+
+  // Panel
+  const panel = document.createElement('div');
+  panel.className = 'category-panel' + (i === 0 ? ' active' : '');
+  panel.id = 'panel-' + cat.id;
+  panel.innerHTML = `
+    <div class="cat-panel-header">
+      <h3 class="cat-panel-name">${cat.name}</h3>
+      <p class="cat-panel-desc">${cat.desc}</p>
+    </div>
+    <div class="cat-resources-grid">
+      ${cat.resources.map(r => `
+        <a class="cat-card" href="${r.url}" target="_blank" rel="noopener">
+          ${r.gem ? `<span class="cat-card-gem">✦ ${r.gem}</span>` : ''}
+          <span class="cat-card-badge">${r.badge}</span>
+          <div class="cat-card-name">${r.name}</div>
+          <div class="cat-card-desc">${r.desc}</div>
+        </a>
+      `).join('')}
+    </div>
+  `;
+  categoryPanels.appendChild(panel);
+});
+
+catTabs.addEventListener('click', e => {
+  if (!e.target.classList.contains('cat-tab')) return;
+  const id = e.target.dataset.cat;
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.category-panel').forEach(p => p.classList.remove('active'));
+  e.target.classList.add('active');
+  document.getElementById('panel-' + id).classList.add('active');
+});
+
+/* ============================================================
+   INTERSECTION OBSERVER — Reveal + Cards
+   ============================================================ */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+const cardObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.resource-card').forEach((card, i) => {
+        setTimeout(() => card.classList.add('revealed'), i * 80);
+      });
+      cardObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.resources-grid').forEach(grid => cardObserver.observe(grid));
+
+/* ============================================================
+   SCROLL HANDLER
+   ============================================================ */
+window.addEventListener('scroll', () => {
+  updateKatana();
+}, { passive: true });
+
+// Initial call
+updateKatana();
+
+/* ============================================================
+   QUOTE TYPEWRITER — Hero
+   ============================================================ */
+// Subtle text shimmer on scroll
+window.addEventListener('scroll', () => {
+  const sy = window.scrollY;
+  const heroContent = document.querySelector('.hero-content');
+  if (heroContent) {
+    heroContent.style.transform = `translateY(${sy * 0.15}px)`;
+    heroContent.style.opacity = Math.max(0, 1 - sy / (window.innerHeight * 0.7));
+  }
+}, { passive: true });
+
+console.log(
+  '%c SAGE %c Perpustakaan Pengetahuan Abadi ',
+  'background:#1A2340;color:#C9A84C;font-family:serif;font-size:1.4rem;padding:6px 12px;',
+  'background:#C9A84C;color:#0D1526;font-family:sans-serif;font-size:0.7rem;padding:6px 12px;'
+);
+</script>
+</body>
+</html>
